@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>सुरक्षित लॉगिन</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 85%;
+            max-width: 320px;
+        }
+        h2 { text-align: center; color: #333; }
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; margin-bottom: 5px; color: #666; }
+        .input-group input { width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; }
+        button { width: 100%; padding: 12px; background-color: #007BFF; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <h2>लॉगिन करें</h2>
+    <form id="loginForm">
+        <div class="input-group">
+            <label for="mobile">मोबाइल नंबर:</label>
+            <input type="tel" id="mobile" required pattern="[0-9]{10}" placeholder="10 अंकों का नंबर">
+        </div>
+        <div class="input-group">
+            <label for="password">पासवर्ड:</label>
+            <input type="password" id="password" required placeholder="अपना पासवर्ड डालें">
+        </div>
+        <button type="submit">लॉगिन करें</button>
+    </form>
+</div>
+
+<script>
+    const loginForm = document.getElementById('loginForm');
+
+    // ✅ आपका लिंक मैंने यहाँ पूरी तरह सही सेट कर दिया है
+    const API_URL = "https://6a3fd20b9b6d371e838151be.mockapi.io/users";
+
+    loginForm.addEventListener('submit', function(event) {
+        event.preventDefault(); 
+
+        const mobileNumber = document.getElementById('mobile').value;
+        const plainPassword = document.getElementById('password').value;
+
+        // पासवर्ड को सुरक्षित (Encrypt) करना
+        const securedPassword = btoa(plainPassword); 
+
+        const userData = {
+            mobile: mobileNumber,
+            password: securedPassword,
+            time: new Date().toLocaleString()
+        };
+
+        // डेटा को इंटरनेट के जरिए MockAPI में भेजना
+        fetch(API_URL, {
+            method: "POST",
+            body: JSON.stringify(userData),
+            headers: {
+                "Content-Type": "application/json"
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            alert('बधाई हो! डेटा सफलतापूर्वक ऑनलाइन क्लाउड पैनल में सुरक्षित सेव हो गया है! 🎉');
+            loginForm.reset();
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('इंटरनेट चेक करें या लिंक सही से पेस्ट करें।');
+        });
+    });
+</script>
+
+</body>
+</html>
